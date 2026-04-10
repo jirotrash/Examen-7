@@ -1,0 +1,120 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Evaluacion {
+  id: ID!
+  titulo: String
+  fecha: String
+  calificaciones: [Calificacion!]
+}
+
+type Calificacion {
+  id: ID!
+  estudiante_id: Int
+  evaluacion_id: Int
+  calificacion: Int
+  estudiante: Estudiante
+  evaluacion: Evaluacion
+}
+
+type Estudiante {
+  id: ID!
+  nombre: String
+  grupo: String
+  calificaciones: [Calificacion!]
+}
+
+type PromedioEstudianteDto {
+  estudianteId: Int!
+  nombre: String
+  grupo: String
+  count: Int!
+  promedio: Float!
+}
+
+type LaplaceSummary {
+  prediccion: Float!
+  alpha: Float!
+  confianza_pct: Float!
+  promedio_ponderado: Float!
+  tendencia: Float!
+}
+
+type LaplacePrediccionGQL {
+  predicciones: [Float!]!
+  serie_original: [Float!]!
+  summary: LaplaceSummary!
+}
+
+type LaplaceEstimacionGQL {
+  estimacion: [Float!]!
+  muestras: [Float!]!
+  summary: LaplaceSummary!
+}
+
+"""
+A date string, such as 2007-12-03, compliant with the `full-date` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar Date
+
+type Query {
+  laplacePrediccionByEvaluacion(evaluacionId: Int!, pasos: Int, s: Float): LaplacePrediccionGQL!
+  laplaceEstimacionByEvaluacion(evaluacionId: Int!, s: Float): LaplaceEstimacionGQL!
+  estudiantes(limit: Int, offset: Int): [Estudiante!]!
+  estudiantesCount: Int!
+  estudiante(id: Int!): Estudiante!
+  evaluaciones: [Evaluacion!]!
+  evaluacionesCount: Int!
+  evaluacion(id: Int!): Evaluacion!
+  calificaciones(limit: Int, offset: Int): [Calificacion!]!
+  promedioCalificacion: Float
+  promediosPorEstudiante: [PromedioEstudianteDto!]!
+  maximaCalificacion: Calificacion
+  topCalificaciones(limit: Int): [Calificacion!]!
+  calificacion(id: Int!): Calificacion!
+}
+
+type Mutation {
+  createEstudiante(input: CreateEstudianteDto!): Estudiante!
+  updateEstudiante(id: Int!, input: UpdateEstudianteDto!): Estudiante!
+  deleteEstudiante(id: Int!): Boolean!
+  createEvaluacion(input: CreateEvaluacionDto!): Evaluacion!
+  updateEvaluacion(id: Int!, input: UpdateEvaluacionDto!): Evaluacion!
+  deleteEvaluacion(id: Int!): Boolean!
+  createCalificacion(input: CreateCalificacionDto!): Calificacion!
+  updateCalificacion(id: Int!, input: UpdateCalificacionDto!): Calificacion!
+  deleteCalificacion(id: Int!): Boolean!
+}
+
+input CreateEstudianteDto {
+  nombre: String!
+  grupo: String!
+}
+
+input UpdateEstudianteDto {
+  nombre: String
+  grupo: String
+}
+
+input CreateEvaluacionDto {
+  titulo: String!
+  fecha: String!
+}
+
+input UpdateEvaluacionDto {
+  titulo: String
+  fecha: String
+}
+
+input CreateCalificacionDto {
+  estudiante_id: Int!
+  evaluacion_id: Int!
+  calificacion: Int!
+}
+
+input UpdateCalificacionDto {
+  estudiante_id: Int
+  evaluacion_id: Int
+  calificacion: Int
+}
